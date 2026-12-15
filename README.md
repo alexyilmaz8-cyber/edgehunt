@@ -33,7 +33,7 @@ edgehunt is built to catch each of these before a result is trusted.
 | Performance | Out-of-sample annualised Sharpe, after costs | 1.0 |
 | Deflated Sharpe | Probability the Sharpe beats the best-of-N-trials luck benchmark | 0.95 |
 | Permutation | Same position pattern slid to random dates | p ≤ 0.05 |
-| Overfitting | Probability of Backtest Overfitting (CSCV) | ≤ 0.30 |
+| Overfitting | Probability of Backtest Overfitting (CSCV) | ≤ 0.30 (waived when the median setting keeps ≥ half the Sharpe) |
 | Stability | Neighbouring parameters keep at least half the Sharpe | ≥ 0.50 |
 | Holdout | **One** look at the locked final 20%, parameters frozen | PSR 0.90, keeps 50% of Sharpe |
 
@@ -59,8 +59,8 @@ python false_positive_check.py  # 80 strategies with no real edge
 
 1. **Find papers** (`find_papers.py`): searches arXiv, OpenAlex, Semantic Scholar and
    Crossref, ranked towards ideas the registry hasn't tried yet.
-2. **Extract hypotheses** (`extract_ideas.py`): a cheap model scores every abstract
-   for a usable predictive signal, and a stronger model reads only the best. Each idea
+2. **Extract hypotheses** (`extract_ideas.py`): a cheap model screens abstracts
+   for a usable predictive signal, and a stronger model fully reads only the most promising. Each idea
    must come back as a mechanical, look-ahead-free rule with an economic reason, at
    most three parameters fixed in advance, and an honest account of the paper's
    evidence. Duplicates of anything already tested are flagged.
@@ -70,7 +70,8 @@ python false_positive_check.py  # 80 strategies with no real edge
 ### Safeguards on AI-written code
 
 - Generated strategy files may only define `TIMEFRAME`, `GRID` and `signal(df, **params)`.
-- They may use only numpy, pandas and math: no file, network or system access.
+- Before it runs, the code is statically checked: numpy, pandas and math imports only,
+  and no file, network, process or dynamic-code access.
 - They must keep exactly the idea's pre-set parameter values.
 - The testing core (`edgehunt/`) is off-limits to the AI stages; they can only hold an
   idea back, never push one forward.
@@ -86,9 +87,9 @@ research gate (Sharpe 1.13) but **failed its single holdout look** (Sharpe 0.61,
 PSR 0.875 against a 0.90 bar). It was recorded as a failure and not re-tried with
 tweaks.
 
-The clearest lesson across the work: on NQ, **trading costs are the binding
-constraint**. Ideas with a statistically real gross edge often earn less per trade
-than it costs to trade them.
+The clearest lesson across the work: on NQ, **trading costs were the binding
+constraint**. One reversal idea had a statistically strong gross edge (t = 3.23) but
+earned +0.68 points per trade against a 1-point round-trip cost.
 
 ## Data
 
