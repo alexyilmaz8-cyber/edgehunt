@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+anthropic>=0.40   # only for extract_ideas.py
+pypdf>=4.0          # full-text reading

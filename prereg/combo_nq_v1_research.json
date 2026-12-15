@@ -1,0 +1,120 @@
+{
+ "when": "2026-11-12T15:58:28.076474",
+ "sha256": "536ee356e9f17792b92fc97228274a1d5adf93fbc62332a5f5df141a51073a35",
+ "results": {
+  "beta_to_nq": -0.004,
+  "research_end": "2023-06-23",
+  "holdout_start": "2023-07-07",
+  "research": {
+   "book": {
+    "sharpe": 1.13,
+    "ret_pa": 1.72,
+    "vol_pa": 1.53,
+    "max_dd": 1.43,
+    "psr": 1.0,
+    "years": 10.0,
+    "days": 2508
+   },
+   "book_beta_hedged": {
+    "sharpe": 1.17,
+    "ret_pa": 1.78,
+    "vol_pa": 1.53,
+    "max_dd": 1.48,
+    "psr": 1.0,
+    "years": 10.0,
+    "days": 2508
+   },
+   "nq_buy_and_hold": {
+    "sharpe": 0.82,
+    "ret_pa": 17.39,
+    "vol_pa": 21.26,
+    "max_dd": 40.14,
+    "psr": 0.995,
+    "years": 10.0,
+    "days": 2508
+   },
+   "sleeve end_of_day_momentum": {
+    "sharpe": 0.73,
+    "ret_pa": 1.22,
+    "vol_pa": 1.68,
+    "max_dd": 1.64,
+    "psr": 0.998,
+    "years": 10.0,
+    "days": 2508
+   },
+   "sleeve european_open_drift": {
+    "sharpe": 0.95,
+    "ret_pa": 4.14,
+    "vol_pa": 4.38,
+    "max_dd": 3.57,
+    "psr": 1.0,
+    "years": 10.0,
+    "days": 2508
+   },
+   "sleeve reversal": {
+    "sharpe": 0.66,
+    "ret_pa": 1.19,
+    "vol_pa": 1.8,
+    "max_dd": 2.34,
+    "psr": 0.996,
+    "years": 10.0,
+    "days": 2508
+   },
+   "sleeve nq_spx_spread": {
+    "sharpe": 0.18,
+    "ret_pa": 1.38,
+    "vol_pa": 7.59,
+    "max_dd": 16.95,
+    "psr": 0.719,
+    "years": 10.0,
+    "days": 2508
+   },
+   "sleeve yield_gap": {
+    "sharpe": 0.19,
+    "ret_pa": 2.76,
+    "vol_pa": 14.64,
+    "max_dd": 27.31,
+    "psr": 0.724,
+    "years": 9.9,
+    "days": 2507
+   }
+  },
+  "sleeve_correlations_research": {
+   "end_of_day_momentum": {
+    "end_of_day_momentum": 1.0,
+    "european_open_drift": 0.13,
+    "reversal": -0.08,
+    "nq_spx_spread": 0.03,
+    "yield_gap": -0.1
+   },
+   "european_open_drift": {
+    "end_of_day_momentum": 0.13,
+    "european_open_drift": 1.0,
+    "reversal": -0.0,
+    "nq_spx_spread": 0.02,
+    "yield_gap": 0.06
+   },
+   "reversal": {
+    "end_of_day_momentum": -0.08,
+    "european_open_drift": -0.0,
+    "reversal": 1.0,
+    "nq_spx_spread": 0.07,
+    "yield_gap": 0.06
+   },
+   "nq_spx_spread": {
+    "end_of_day_momentum": 0.03,
+    "european_open_drift": 0.02,
+    "reversal": 0.07,
+    "nq_spx_spread": 1.0,
+    "yield_gap": 0.01
+   },
+   "yield_gap": {
+    "end_of_day_momentum": -0.1,
+    "european_open_drift": 0.06,
+    "reversal": 0.06,
+    "nq_spx_spread": 0.01,
+    "yield_gap": 1.0
+   }
+  }
+ }
+}

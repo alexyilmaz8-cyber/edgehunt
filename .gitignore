@@ -1,0 +1,16 @@
+# data and results are licensed or personal: never commit them
+data/
+*.sqlite
+*.csv
+*.npz
+*.pkl
+*.log
+night_state.json
+usage_log.csv
+backups/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
